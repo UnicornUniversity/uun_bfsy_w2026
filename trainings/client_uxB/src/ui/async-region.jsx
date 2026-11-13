@@ -7,17 +7,16 @@ import { asyncView } from "./async-view.js";
 export function AsyncRegion({ state, data, error, pendingLabel, onReload, onStaleError, children }) {
   const { t } = useI18n();
   const view = asyncView(state, data);
-  const sent = useRef("");
+  const sent = useRef(null);
 
   useEffect(() => {
     if (view !== "stale-error") {
-      sent.current = "";
+      sent.current = null;
       return;
     }
-    const message = translateError(t, error);
-    if (!onStaleError || sent.current === message) return;
-    sent.current = message;
-    onStaleError(message);
+    if (!onStaleError || sent.current === error) return;
+    sent.current = error;
+    onStaleError(translateError(t, error));
   }, [view, error, onStaleError, t]);
 
   if (view === "pending") {
@@ -32,8 +31,8 @@ export function AsyncRegion({ state, data, error, pendingLabel, onReload, onStal
   if (view === "error") {
     return (
       <Alert variant="danger">
-        <p className="mb-2">{translateError(t, error)}</p>
-        <ReloadButton state={state} hasData={false} onReload={onReload} />
+        <p className={onReload ? "mb-2" : "mb-0"}>{translateError(t, error)}</p>
+        {onReload ? <ReloadButton state={state} hasData={false} onReload={onReload} /> : null}
       </Alert>
     );
   }

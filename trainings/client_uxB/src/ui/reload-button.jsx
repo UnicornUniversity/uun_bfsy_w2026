@@ -7,7 +7,7 @@ export function ReloadButton({ state, hasData, onReload }) {
   const variant = state === "error" && hasData ? "danger" : "outline-secondary";
   return (
     <Button type="button" variant={variant} disabled={pending} onClick={onReload}>
-      {pending && hasData ? <Spinner animation="border" size="sm" className="me-2" /> : null}
+      {pending && hasData ? <Spinner as="span" animation="border" size="sm" className="me-2" aria-hidden="true" /> : null}
       {t("board.reload")}
     </Button>
   );
