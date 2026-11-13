@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { getPass } from "../api.js";
+import { getPass, listPassEvents } from "../api.js";
 import { useAuth } from "../auth/use-auth.js";
 import { translateError, useI18n } from "../i18n.jsx";
 import { beginReload, failReload, finishReload } from "../ui/async-view.js";
@@ -45,7 +45,23 @@ export function PassProvider({ children }) {
     reload();
   }, [isMember, reload]);
 
-  const handlerMap = useMemo(() => ({ reload }), [reload]);
+  const handlerMap = useMemo(
+    () => ({
+      reload,
+      async history() {
+        try {
+          const result = await listPassEvents(token, session.user.id);
+          return result.itemList || [];
+        } catch (error) {
+          if (error.status === 401) {
+            clear();
+          }
+          throw error;
+        }
+      },
+    }),
+    [reload, token, session, clear],
+  );
   const value = isMember
     ? { state: snapshot.state, data: snapshot.data, error: snapshot.error, handlerMap }
     : IDLE;

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Spinner } from "react-bootstrap";
+import { Button, Spinner } from "react-bootstrap";
 import { useAuth } from "../../auth/use-auth.js";
 import { sessionUnit, useI18n } from "../../i18n.jsx";
 import { AppNavbar } from "../../ui/navbar.jsx";
@@ -15,6 +15,7 @@ import { CreateModal } from "./create-modal.jsx";
 import { DayNav } from "./day-nav.jsx";
 import { DaySection } from "./day-section.jsx";
 import { DeleteDialog } from "./delete-dialog.jsx";
+import { PassHistoryModal } from "./pass-history-modal.jsx";
 import { Toolbar } from "./toolbar.jsx";
 
 export function View({ onOpenMembers }) {
@@ -25,6 +26,7 @@ export function View({ onOpenMembers }) {
   const pass = usePass();
   const [dialog, setDialog] = useState(null);
   const [creating, setCreating] = useState(false);
+  const [historyOpen, setHistoryOpen] = useState(false);
 
   const rows = scope === "mine" && Array.isArray(data) ? data.filter((row) => row.confirmedByMe) : data || [];
   const visible = rows.slice().sort((a, b) => new Date(a.start) - new Date(b.start));
@@ -44,6 +46,9 @@ export function View({ onOpenMembers }) {
         <span className="d-inline-flex align-items-center gap-2">
           {text}
           {passView === "stale-pending" ? <Spinner animation="border" size="sm" /> : null}
+          <Button type="button" variant="outline-secondary" size="sm" onClick={() => setHistoryOpen(true)}>
+            {t("pass.history")}
+          </Button>
         </span>
       );
     }
@@ -119,6 +124,7 @@ export function View({ onOpenMembers }) {
           }}
         />
       ) : null}
+      {historyOpen ? <PassHistoryModal onHide={() => setHistoryOpen(false)} /> : null}
     </>
   );
 }

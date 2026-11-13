@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { canChangeOwnAttendance, managesAttendance, seesAttendance } from "../src/format.js";
+import { canRevokePass } from "../src/member/can-revoke-pass.js";
 import { planFromThisWeek } from "../src/week.js";
 
 const i18n = readFileSync(new URL("../src/i18n.jsx", import.meta.url), "utf8");
@@ -34,4 +35,10 @@ test("planFromThisWeek moves this week by seven local days", () => {
   assert.equal(plan.items.length, 1);
   assert.equal(plan.items[0].start, "2026-11-16T18:00");
   assert.equal(plan.already, 0);
+});
+
+test("revoke is offered only when ten entries remain", () => {
+  assert.equal(canRevokePass({ remaining: 10 }), true);
+  assert.equal(canRevokePass({ remaining: 9 }), false);
+  assert.equal(canRevokePass(null), false);
 });
