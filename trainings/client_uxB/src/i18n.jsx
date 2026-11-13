@@ -502,8 +502,6 @@ function readLocale() {
     // Storage can be blocked. Fall through to the browser language.
   }
 
-  console.log("navigator.language", navigator.language);
-
   const language = (navigator.language || "").toLowerCase();
   return language.startsWith("cs") ? "cs" : "en";
 }
