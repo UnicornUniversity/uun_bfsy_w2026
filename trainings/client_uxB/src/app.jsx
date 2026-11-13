@@ -3,6 +3,7 @@ import { AuthProvider } from "./auth/provider.jsx";
 import { useAuth } from "./auth/use-auth.js";
 import { Login } from "./auth/login.jsx";
 import { LocaleProvider } from "./i18n.jsx";
+import { SessionList } from "./session/list.jsx";
 import { ThemeProvider } from "./theme/provider.jsx";
 import { ToastProvider } from "./ui/toasts.jsx";
 
@@ -36,7 +37,11 @@ function Shell() {
 
   if (!session) return <Login />;
   if (path === "/members" && staff) return <main className="uxb-page container py-3">members</main>;
-  return <main className="uxb-page container py-3">board</main>;
+  return (
+    <main className="uxb-page container py-3">
+      <SessionList onOpenMembers={() => go("/members")} />
+    </main>
+  );
 }
 
 export function App() {

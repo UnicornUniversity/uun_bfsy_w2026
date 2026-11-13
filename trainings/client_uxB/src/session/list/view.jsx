@@ -1,0 +1,81 @@
+import { Spinner } from "react-bootstrap";
+import { useAuth } from "../../auth/use-auth.js";
+import { useI18n } from "../../i18n.jsx";
+import { AppNavbar } from "../../ui/navbar.jsx";
+import { AsyncRegion } from "../../ui/async-region.jsx";
+import { asyncView } from "../../ui/async-view.js";
+import { useToasts } from "../../ui/toasts.jsx";
+import { groupByDay } from "../group-by-day.js";
+import { usePass } from "../use-pass.js";
+import { useSessionList } from "../use-session-list.js";
+import { Card } from "./card.jsx";
+import { DayNav } from "./day-nav.jsx";
+import { DaySection } from "./day-section.jsx";
+import { Toolbar } from "./toolbar.jsx";
+
+export function View({ onOpenMembers }) {
+  const { session } = useAuth();
+  const { t } = useI18n();
+  const { show } = useToasts();
+  const { state, data, error, scope, handlerMap } = useSessionList();
+  const pass = usePass();
+
+  const rows = scope === "mine" && Array.isArray(data) ? data.filter((row) => row.confirmedByMe) : data || [];
+  const visible = rows.slice().sort((a, b) => new Date(a.start) - new Date(b.start));
+  const groups = groupByDay(visible);
+
+  const role = session.user.role;
+  const roleKey = role === "admin" || role === "trainer" ? "role." + role : "role.member";
+  const passView = asyncView(pass.state, pass.data);
+  let chip = null;
+  if (role === "member") {
+    if (passView === "pending") {
+      chip = <Spinner animation="border" size="sm" />;
+    } else if (passView !== "error") {
+      const text = pass.data.issued > 0 ? t("pass.line", { count: pass.data.remaining }) : t("pass.empty");
+      chip = (
+        <span className="d-inline-flex align-items-center gap-2">
+          {text}
+          {passView === "stale-pending" ? <Spinner animation="border" size="sm" /> : null}
+        </span>
+      );
+    }
+  }
+
+  const identity = (
+    <div>
+      <div>
+        {session.user.name}
+        <span> · {t(roleKey)}</span>
+      </div>
+      {chip}
+    </div>
+  );
+
+  const emptyMessage =
+    scope === "mine" ? t("board.emptyMine") : scope === "past" ? t("board.emptyAll") : t("board.emptyUpcoming");
+
+  return (
+    <>
+      <AppNavbar identity={identity} toolbar={<Toolbar onOpenMembers={onOpenMembers} />} />
+      <AsyncRegion
+        state={state}
+        data={data}
+        error={error}
+        pendingLabel={t("board.loading")}
+        onReload={handlerMap.reload}
+        onStaleError={(message) => show({ message, variant: "danger" })}
+      >
+        {visible.length === 0 ? <p>{emptyMessage}</p> : null}
+        <DayNav groups={groups} />
+        {groups.map((group) => (
+          <DaySection key={group.key} group={group}>
+            {group.rows.map((row) => (
+              <Card key={row.id} session={row} />
+            ))}
+          </DaySection>
+        ))}
+      </AsyncRegion>
+    </>
+  );
+}
