@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Button, Form, ListGroup, Modal, Stack } from "react-bootstrap";
 import { WEEKDAY_VALUES, formatStart } from "../../format.js";
 import { sessionUnit, translateError, useI18n } from "../../i18n.jsx";
@@ -29,14 +29,17 @@ export function CreateModal({ onHide, onCreated }) {
   const [carry, setCarry] = useState(null);
   const [carrySkipped, setCarrySkipped] = useState(() => new Set());
   const [carryPending, setCarryPending] = useState(false);
+  const loadTrainersRef = useRef(handlerMap.loadTrainers);
+  const showRef = useRef(show);
+  const tRef = useRef(t);
+  loadTrainersRef.current = handlerMap.loadTrainers;
+  showRef.current = show;
+  tRef.current = t;
 
   useEffect(() => {
     let cancelled = false;
-    setForm(EMPTY);
-    setSkipped(new Set());
-    setCarry(null);
-    setCarrySkipped(new Set());
-    handlerMap.loadTrainers()
+    loadTrainersRef
+      .current()
       .then((itemList) => {
         if (cancelled) return;
         const list = itemList || [];
@@ -44,12 +47,12 @@ export function CreateModal({ onHide, onCreated }) {
         setForm((current) => ({ ...current, trainerId: list[0] ? list[0].id : "" }));
       })
       .catch((err) => {
-        if (!cancelled) show({ message: translateError(t, err), variant: "danger" });
+        if (!cancelled) showRef.current({ message: translateError(tRef.current, err), variant: "danger" });
       });
     return () => {
       cancelled = true;
     };
-  }, [handlerMap, show, t]);
+  }, []);
 
   function setField(name, value) {
     setForm((current) => ({ ...current, [name]: value }));
@@ -94,6 +97,7 @@ export function CreateModal({ onHide, onCreated }) {
       onCreated(keptItems.length);
     } catch (err) {
       show({ message: translateError(t, err), variant: "danger" });
+    } finally {
       setCarryPending(false);
     }
   }
@@ -140,6 +144,7 @@ export function CreateModal({ onHide, onCreated }) {
         if (skipped.size > 0) body.starts = kept.map((date) => stampDate(date));
       }
       const count = await handlerMap.create(body);
+      if (count == null) return;
       onCreated(count);
     } catch (err) {
       show({ message: translateError(t, err), variant: "danger" });
@@ -162,11 +167,11 @@ export function CreateModal({ onHide, onCreated }) {
       <Form onSubmit={onSubmit}>
         <Modal.Body>
           <p className="text-secondary">{t("create.hint")}</p>
-          <Form.Group className="mb-3">
+          <Form.Group className="mb-3" controlId="create-name">
             <Form.Label>{t("create.name")}</Form.Label>
             <Form.Control value={form.name} onChange={(event) => setField("name", event.target.value)} maxLength={80} required />
           </Form.Group>
-          <Form.Group className="mb-3">
+          <Form.Group className="mb-3" controlId="create-trainer">
             <Form.Label>{t("create.trainer")}</Form.Label>
             <Form.Select value={form.trainerId} onChange={(event) => setField("trainerId", event.target.value)} required>
               {trainers.length === 0 ? <option value="">{t("create.noTrainer")}</option> : null}
@@ -225,11 +230,11 @@ export function CreateModal({ onHide, onCreated }) {
               </div>
             ) : null}
           </div>
-          <Form.Group className="mb-3">
+          <Form.Group className="mb-3" controlId="create-room">
             <Form.Label>{t("create.room")}</Form.Label>
             <Form.Control value={form.room} onChange={(event) => setField("room", event.target.value)} maxLength={40} required />
           </Form.Group>
-          <Form.Group className="mb-3">
+          <Form.Group className="mb-3" controlId="create-duration">
             <Form.Label>{t("create.duration")}</Form.Label>
             <Form.Control
               type="number"
@@ -241,7 +246,7 @@ export function CreateModal({ onHide, onCreated }) {
               required
             />
           </Form.Group>
-          <Form.Group className="mb-3">
+          <Form.Group className="mb-3" controlId="create-capacity">
             <Form.Label>{t("create.capacity")}</Form.Label>
             <Form.Control
               type="number"
@@ -253,11 +258,11 @@ export function CreateModal({ onHide, onCreated }) {
               required
             />
           </Form.Group>
-          <Form.Group className="mb-3">
+          <Form.Group className="mb-3" controlId="create-start">
             <Form.Label>{t("create.starts")}</Form.Label>
             <Form.Control type="datetime-local" value={form.start} onChange={(event) => setField("start", event.target.value)} required />
           </Form.Group>
-          <Form.Group className="mb-3">
+          <Form.Group className="mb-3" controlId="create-recurrence">
             <Form.Label>{t("create.repeats")}</Form.Label>
             <Form.Select value={form.recurrence} onChange={(event) => setField("recurrence", event.target.value)}>
               <option value="none">{t("create.none")}</option>
@@ -267,7 +272,7 @@ export function CreateModal({ onHide, onCreated }) {
             </Form.Select>
           </Form.Group>
           {repeats ? (
-            <Form.Group className="mb-3">
+            <Form.Group className="mb-3" controlId="create-until">
               <Form.Label>{t("create.lastDate")}</Form.Label>
               <Form.Control type="date" value={form.until} onChange={(event) => setField("until", event.target.value)} required />
             </Form.Group>

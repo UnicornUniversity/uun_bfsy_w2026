@@ -39,7 +39,7 @@ export function Toolbar({ onOpenMembers, onCreate }) {
         </Button>
       </ButtonGroup>
       {role === "admin" ? (
-        <Button type="button" variant="outline-secondary" disabled={role !== "admin"} onClick={onCreate}>
+        <Button type="button" variant="outline-secondary" onClick={onCreate}>
           {t("board.new")}
         </Button>
       ) : null}
