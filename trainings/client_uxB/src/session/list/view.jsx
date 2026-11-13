@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Spinner } from "react-bootstrap";
 import { useAuth } from "../../auth/use-auth.js";
-import { useI18n } from "../../i18n.jsx";
+import { sessionUnit, useI18n } from "../../i18n.jsx";
 import { AppNavbar } from "../../ui/navbar.jsx";
 import { AsyncRegion } from "../../ui/async-region.jsx";
 import { asyncView } from "../../ui/async-view.js";
@@ -11,6 +11,7 @@ import { usePass } from "../use-pass.js";
 import { useSessionList } from "../use-session-list.js";
 import { AttendanceModal } from "./attendance-modal.jsx";
 import { Card } from "./card.jsx";
+import { CreateModal } from "./create-modal.jsx";
 import { DayNav } from "./day-nav.jsx";
 import { DaySection } from "./day-section.jsx";
 import { DeleteDialog } from "./delete-dialog.jsx";
@@ -18,11 +19,12 @@ import { Toolbar } from "./toolbar.jsx";
 
 export function View({ onOpenMembers }) {
   const { session } = useAuth();
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
   const { show } = useToasts();
   const { state, data, error, scope, handlerMap } = useSessionList();
   const pass = usePass();
   const [dialog, setDialog] = useState(null);
+  const [creating, setCreating] = useState(false);
 
   const rows = scope === "mine" && Array.isArray(data) ? data.filter((row) => row.confirmedByMe) : data || [];
   const visible = rows.slice().sort((a, b) => new Date(a.start) - new Date(b.start));
@@ -62,7 +64,7 @@ export function View({ onOpenMembers }) {
 
   return (
     <>
-      <AppNavbar identity={identity} toolbar={<Toolbar onOpenMembers={onOpenMembers} />} />
+      <AppNavbar identity={identity} toolbar={<Toolbar onOpenMembers={onOpenMembers} onCreate={() => setCreating(true)} />} />
       <main className="uxb-page">
         <div className="container py-3">
           <AsyncRegion
@@ -90,6 +92,20 @@ export function View({ onOpenMembers }) {
           </AsyncRegion>
         </div>
       </main>
+      {creating ? (
+        <CreateModal
+          onHide={() => setCreating(false)}
+          onCreated={(count) => {
+            setCreating(false);
+            if (count == null) return;
+            if (count === 1) {
+              show({ message: t("notice.added") });
+            } else {
+              show({ message: t("notice.addedMany", { count, unit: sessionUnit(t, locale, count) }) });
+            }
+          }}
+        />
+      ) : null}
       {dialog && dialog.kind === "attendance" ? (
         <AttendanceModal session={dialog.session} onHide={() => setDialog(null)} />
       ) : null}

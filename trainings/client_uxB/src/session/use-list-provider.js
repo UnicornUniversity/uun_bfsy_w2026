@@ -1,18 +1,21 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   confirmSession,
+  createSessions,
   deleteParticipation,
   deleteSession,
   getSession,
   leaveSession,
   listParticipations,
   listSessions,
+  listTrainers,
   setGuests as postGuests,
 } from "../api.js";
 import { useAuth } from "../auth/use-auth.js";
 import { translateError, useI18n } from "../i18n.jsx";
 import { beginReload, failReload, finishReload } from "../ui/async-view.js";
 import { useToasts } from "../ui/toasts.jsx";
+import { planFromThisWeek } from "../week.js";
 import { replaceRow } from "./replace-row.js";
 
 export function useListProvider() {
@@ -125,6 +128,48 @@ export function useListProvider() {
           return list.itemList || [];
         } catch (error) {
           fail(error);
+        }
+      },
+      async create(body) {
+        try {
+          const created = await createSessions(tokenRef.current, body);
+          await reload();
+          return created.itemList ? created.itemList.length : 0;
+        } catch (error) {
+          if (error.status === 401) {
+            clearRef.current();
+            return;
+          }
+          throw error;
+        }
+      },
+      async loadTrainers() {
+        try {
+          const data = await listTrainers(tokenRef.current);
+          return data.itemList || [];
+        } catch (error) {
+          if (error.status === 401) {
+            clearRef.current();
+            return;
+          }
+          throw error;
+        }
+      },
+      async planWeek(trainerId) {
+        try {
+          const [schedule, trainers] = await Promise.all([
+            listSessions(tokenRef.current, { past: true }),
+            listTrainers(tokenRef.current),
+          ]);
+          const plan = planFromThisWeek(schedule.itemList || [], trainerId);
+          const trainer = (trainers.itemList || []).find((item) => item.id === trainerId);
+          return { items: plan.items, already: plan.already, trainerName: trainer ? trainer.name : "" };
+        } catch (error) {
+          if (error.status === 401) {
+            clearRef.current();
+            return;
+          }
+          throw error;
         }
       },
     };

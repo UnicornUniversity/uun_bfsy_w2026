@@ -4,7 +4,7 @@ import { useI18n } from "../../i18n.jsx";
 import { ReloadButton } from "../../ui/reload-button.jsx";
 import { useSessionList } from "../use-session-list.js";
 
-export function Toolbar({ onOpenMembers }) {
+export function Toolbar({ onOpenMembers, onCreate }) {
   const { session } = useAuth();
   const { t } = useI18n();
   const { state, data, scope, setScope, handlerMap } = useSessionList();
@@ -39,7 +39,7 @@ export function Toolbar({ onOpenMembers }) {
         </Button>
       </ButtonGroup>
       {role === "admin" ? (
-        <Button type="button" variant="outline-secondary" disabled>
+        <Button type="button" variant="outline-secondary" disabled={role !== "admin"} onClick={onCreate}>
           {t("board.new")}
         </Button>
       ) : null}
