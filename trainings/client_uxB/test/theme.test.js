@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { STORAGE_KEY, themeIdOrDefault } from "../src/theme/themes.js";
+import {
+  STORAGE_KEY,
+  readStoredTheme,
+  themeIdOrDefault,
+  writeStoredTheme,
+} from "../src/theme/themes.js";
 
 test("unknown theme falls back to lime", () => {
   assert.equal(themeIdOrDefault(null), "lime");
@@ -25,4 +30,40 @@ test("theme css defines the three palettes and the button bridge", () => {
   assert.equal(css.includes("--bs-btn-bg: var(--uxb-primary)"), true);
   assert.equal(css.includes("--bs-card-bg: var(--uxb-surface)"), true);
   assert.equal(css.includes("stroke='%231c2b08'"), true);
+  const cardStart = css.indexOf("[data-theme] .card");
+  assert.notEqual(cardStart, -1);
+  const cardBlock = css.slice(cardStart, css.indexOf("}", cardStart));
+  assert.equal(cardBlock.includes("--bs-card-bg"), true);
+  assert.equal(css.includes("--uxb-link-rgb: 30, 92, 50"), true);
+  assert.equal(css.includes("--uxb-link-rgb: 196, 106, 18"), true);
+  assert.equal(css.includes("--uxb-link-rgb: 29, 78, 137"), true);
+  assert.equal(css.includes("--bs-link-color-rgb: var(--uxb-link-rgb)"), true);
+  assert.equal(css.includes("--bs-link-hover-color-rgb: var(--uxb-link-rgb)"), true);
+});
+
+test("throwing storage returns lime and does not throw", () => {
+  const storage = {
+    getItem() {
+      throw new Error("blocked");
+    },
+    setItem() {
+      throw new Error("blocked");
+    },
+  };
+  assert.equal(readStoredTheme(storage), "lime");
+  assert.equal(writeStoredTheme(storage, "navy"), "navy");
+});
+
+test("writeStoredTheme refuses nope and stores lime", () => {
+  const store = Object.create(null);
+  const storage = {
+    getItem(key) {
+      return Object.hasOwn(store, key) ? store[key] : null;
+    },
+    setItem(key, value) {
+      store[key] = value;
+    },
+  };
+  assert.equal(writeStoredTheme(storage, "nope"), "lime");
+  assert.equal(store[STORAGE_KEY], "lime");
 });

@@ -19,6 +19,7 @@
   --uxb-primary-rgb: 214, 242, 92;
   --uxb-ink-rgb: 23, 33, 26;
   --uxb-page-rgb: 228, 239, 228;
+  --uxb-link-rgb: 30, 92, 50;
 }
 
 [data-theme="clay"] {
@@ -37,6 +38,7 @@
   --uxb-primary-rgb: 196, 106, 18;
   --uxb-ink-rgb: 42, 33, 24;
   --uxb-page-rgb: 246, 239, 230;
+  --uxb-link-rgb: 196, 106, 18;
 }
 
 [data-theme="navy"] {
@@ -55,6 +57,7 @@
   --uxb-primary-rgb: 29, 78, 137;
   --uxb-ink-rgb: 20, 32, 51;
   --uxb-page-rgb: 232, 238, 246;
+  --uxb-link-rgb: 29, 78, 137;
 }
 
 [data-theme] {
@@ -77,22 +80,9 @@
   --bs-border-radius-xxl: var(--uxb-radius);
   --bs-link-color: var(--uxb-link);
   --bs-link-hover-color: var(--uxb-link);
+  --bs-link-color-rgb: var(--uxb-link-rgb);
+  --bs-link-hover-color-rgb: var(--uxb-link-rgb);
   --bs-focus-ring-color: rgba(var(--uxb-primary-rgb), 0.25);
-  --bs-card-bg: var(--uxb-surface);
-  --bs-card-border-color: var(--uxb-border);
-  --bs-card-cap-bg: var(--uxb-surface);
-  --bs-modal-bg: var(--uxb-surface);
-  --bs-dropdown-bg: var(--uxb-surface);
-  --bs-dropdown-link-active-bg: var(--uxb-primary);
-  --bs-dropdown-link-active-color: var(--uxb-on-primary);
-  --bs-toast-bg: var(--uxb-surface);
-  --bs-toast-header-bg: var(--uxb-surface);
-  --bs-toast-color: var(--uxb-ink);
-  --bs-list-group-active-bg: var(--uxb-primary);
-  --bs-list-group-active-border-color: var(--uxb-primary);
-  --bs-list-group-active-color: var(--uxb-on-primary);
-  --bs-nav-pills-link-active-bg: var(--uxb-primary);
-  --bs-nav-pills-link-active-color: var(--uxb-on-primary);
   background: var(--uxb-page);
   color: var(--uxb-ink);
 }
@@ -110,6 +100,39 @@
   --bs-btn-disabled-color: var(--uxb-on-primary);
   --bs-btn-disabled-bg: var(--uxb-primary);
   --bs-btn-disabled-border-color: var(--uxb-primary);
+}
+
+[data-theme] .card {
+  --bs-card-bg: var(--uxb-surface);
+  --bs-card-border-color: var(--uxb-border);
+  --bs-card-cap-bg: var(--uxb-surface);
+}
+
+[data-theme] .modal {
+  --bs-modal-bg: var(--uxb-surface);
+}
+
+[data-theme] .dropdown-menu {
+  --bs-dropdown-bg: var(--uxb-surface);
+  --bs-dropdown-link-active-bg: var(--uxb-primary);
+  --bs-dropdown-link-active-color: var(--uxb-on-primary);
+}
+
+[data-theme] .toast {
+  --bs-toast-bg: var(--uxb-surface);
+  --bs-toast-header-bg: var(--uxb-surface);
+  --bs-toast-color: var(--uxb-ink);
+}
+
+[data-theme] .list-group {
+  --bs-list-group-active-bg: var(--uxb-primary);
+  --bs-list-group-active-border-color: var(--uxb-primary);
+  --bs-list-group-active-color: var(--uxb-on-primary);
+}
+
+[data-theme] .nav-pills {
+  --bs-nav-pills-link-active-bg: var(--uxb-primary);
+  --bs-nav-pills-link-active-color: var(--uxb-on-primary);
 }
 
 [data-theme] .form-control,
