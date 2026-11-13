@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { replaceRow } from "../src/session/replace-row.js";
 import { asyncView, beginReload, failReload, finishReload } from "../src/ui/async-view.js";
 
 const rows = [{ id: "s1" }];
@@ -26,4 +27,12 @@ test("reload does not wipe data and a failure keeps it", () => {
     data: null,
     error,
   });
+});
+
+test("replaceRow swaps one session and leaves the list state alone", () => {
+  const current = [{ id: "a", name: "old" }, { id: "b", name: "stay" }];
+  const next = replaceRow(current, { id: "a", name: "new" });
+  assert.equal(next[0].name, "new");
+  assert.equal(next[1].name, "stay");
+  assert.equal(current[0].name, "old");
 });

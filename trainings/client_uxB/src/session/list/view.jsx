@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Spinner } from "react-bootstrap";
 import { useAuth } from "../../auth/use-auth.js";
 import { useI18n } from "../../i18n.jsx";
@@ -8,9 +9,11 @@ import { useToasts } from "../../ui/toasts.jsx";
 import { groupByDay } from "../group-by-day.js";
 import { usePass } from "../use-pass.js";
 import { useSessionList } from "../use-session-list.js";
+import { AttendanceModal } from "./attendance-modal.jsx";
 import { Card } from "./card.jsx";
 import { DayNav } from "./day-nav.jsx";
 import { DaySection } from "./day-section.jsx";
+import { DeleteDialog } from "./delete-dialog.jsx";
 import { Toolbar } from "./toolbar.jsx";
 
 export function View({ onOpenMembers }) {
@@ -19,6 +22,7 @@ export function View({ onOpenMembers }) {
   const { show } = useToasts();
   const { state, data, error, scope, handlerMap } = useSessionList();
   const pass = usePass();
+  const [dialog, setDialog] = useState(null);
 
   const rows = scope === "mine" && Array.isArray(data) ? data.filter((row) => row.confirmedByMe) : data || [];
   const visible = rows.slice().sort((a, b) => new Date(a.start) - new Date(b.start));
@@ -74,13 +78,31 @@ export function View({ onOpenMembers }) {
             {groups.map((group) => (
               <DaySection key={group.key} group={group}>
                 {group.rows.map((row) => (
-                  <Card key={row.id} session={row} />
+                  <Card
+                    key={row.id}
+                    session={row}
+                    onAttendance={(next) => setDialog({ kind: "attendance", session: next })}
+                    onDelete={(next) => setDialog({ kind: "delete", session: next })}
+                  />
                 ))}
               </DaySection>
             ))}
           </AsyncRegion>
         </div>
       </main>
+      {dialog && dialog.kind === "attendance" ? (
+        <AttendanceModal session={dialog.session} onHide={() => setDialog(null)} />
+      ) : null}
+      {dialog && dialog.kind === "delete" ? (
+        <DeleteDialog
+          session={dialog.session}
+          onHide={() => setDialog(null)}
+          onDeleted={(result) => {
+            setDialog(null);
+            show({ message: t("notice.deleted", { name: result.name }) });
+          }}
+        />
+      ) : null}
     </>
   );
 }
