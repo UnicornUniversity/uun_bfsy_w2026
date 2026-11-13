@@ -25,10 +25,17 @@ export function useListProvider() {
   const past = scope === "past";
   const tokenRef = useRef(token);
   const clearRef = useRef(clear);
-  const toastRef = useRef({ t, show });
-  tokenRef.current = token;
-  clearRef.current = clear;
-  toastRef.current = { t, show };
+  const toastRef = useRef((error) => {
+    show({ message: translateError(t, error), variant: "danger" });
+  });
+
+  useEffect(() => {
+    tokenRef.current = token;
+    clearRef.current = clear;
+    toastRef.current = (error) => {
+      show({ message: translateError(t, error), variant: "danger" });
+    };
+  }, [token, clear, t, show]);
 
   const reload = useCallback(async () => {
     if (!token) return;
@@ -54,8 +61,7 @@ export function useListProvider() {
       if (error.status === 401) {
         clearRef.current();
       } else if (toast) {
-        const { t, show } = toastRef.current;
-        show({ message: translateError(t, error), variant: "danger" });
+        toastRef.current(error);
       }
       throw error;
     }

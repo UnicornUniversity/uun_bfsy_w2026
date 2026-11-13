@@ -45,6 +45,7 @@ export function AttendanceModal({ session, onHide }) {
   }, [session.id, handlerMap]);
 
   async function remove(id) {
+    if (removingId) return;
     setRemovingId(id);
     try {
       const itemList = await handlerMap.removeParticipation(id, session.id);
@@ -95,7 +96,7 @@ export function AttendanceModal({ session, onHide }) {
                 return (
                   <ListGroup.Item key={item.id} className="d-flex justify-content-between align-items-center gap-3">
                     <div>
-                      <div>{item.user ? item.user.name : t("row.unknown")}</div>
+                      <div>{(item.user && item.user.name) || t("row.unknown")}</div>
                       {guest || payment ? (
                         <div className="text-secondary">
                           {guest}
@@ -109,7 +110,7 @@ export function AttendanceModal({ session, onHide }) {
                         type="button"
                         variant="outline-secondary"
                         size="sm"
-                        disabled={removingId === item.id}
+                        disabled={Boolean(removingId)}
                         onClick={() => remove(item.id)}
                       >
                         {removingId === item.id ? t("row.removing") : t("row.remove")}
