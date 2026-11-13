@@ -17,6 +17,8 @@ export function PassProvider({ children }) {
   const [snapshot, setSnapshot] = useState({ state: "pending", data: null, error: null });
   const snapshotRef = useRef(snapshot);
   snapshotRef.current = snapshot;
+  const toastRef = useRef({ t, show });
+  toastRef.current = { t, show };
 
   const reload = useCallback(async () => {
     if (!token || !isMember) return;
@@ -31,11 +33,12 @@ export function PassProvider({ children }) {
       }
       const current = snapshotRef.current;
       if (current.data != null) {
+        const { t, show } = toastRef.current;
         show({ message: translateError(t, error), variant: "danger" });
       }
       setSnapshot(failReload(current, error));
     }
-  }, [token, isMember, clear, show, t]);
+  }, [token, isMember, clear]);
 
   useEffect(() => {
     if (!isMember) return undefined;

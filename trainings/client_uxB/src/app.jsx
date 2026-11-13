@@ -37,11 +37,7 @@ function Shell() {
 
   if (!session) return <Login />;
   if (path === "/members" && staff) return <main className="uxb-page container py-3">members</main>;
-  return (
-    <main className="uxb-page container py-3">
-      <SessionList onOpenMembers={() => go("/members")} />
-    </main>
-  );
+  return <SessionList onOpenMembers={() => go("/members")} />;
 }
 
 export function App() {

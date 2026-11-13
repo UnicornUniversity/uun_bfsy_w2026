@@ -32,7 +32,8 @@ export function View({ onOpenMembers }) {
     if (passView === "pending") {
       chip = <Spinner animation="border" size="sm" />;
     } else if (passView !== "error") {
-      const text = pass.data.issued > 0 ? t("pass.line", { count: pass.data.remaining }) : t("pass.empty");
+      const text =
+        pass.data && pass.data.issued > 0 ? t("pass.line", { count: pass.data.remaining }) : t("pass.empty");
       chip = (
         <span className="d-inline-flex align-items-center gap-2">
           {text}
@@ -58,24 +59,28 @@ export function View({ onOpenMembers }) {
   return (
     <>
       <AppNavbar identity={identity} toolbar={<Toolbar onOpenMembers={onOpenMembers} />} />
-      <AsyncRegion
-        state={state}
-        data={data}
-        error={error}
-        pendingLabel={t("board.loading")}
-        onReload={handlerMap.reload}
-        onStaleError={(message) => show({ message, variant: "danger" })}
-      >
-        {visible.length === 0 ? <p>{emptyMessage}</p> : null}
-        <DayNav groups={groups} />
-        {groups.map((group) => (
-          <DaySection key={group.key} group={group}>
-            {group.rows.map((row) => (
-              <Card key={row.id} session={row} />
+      <main className="uxb-page">
+        <div className="container py-3">
+          <AsyncRegion
+            state={state}
+            data={data}
+            error={error}
+            pendingLabel={t("board.loading")}
+            onReload={handlerMap.reload}
+            onStaleError={(message) => show({ message, variant: "danger" })}
+          >
+            {visible.length === 0 ? <p>{emptyMessage}</p> : null}
+            <DayNav groups={groups} />
+            {groups.map((group) => (
+              <DaySection key={group.key} group={group}>
+                {group.rows.map((row) => (
+                  <Card key={row.id} session={row} />
+                ))}
+              </DaySection>
             ))}
-          </DaySection>
-        ))}
-      </AsyncRegion>
+          </AsyncRegion>
+        </div>
+      </main>
     </>
   );
 }
