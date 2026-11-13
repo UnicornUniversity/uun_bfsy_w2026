@@ -28,12 +28,12 @@ export function AppNavbar({ identity, toolbar }) {
   return (
     <Navbar ref={ref} fixed="top" className="border-bottom">
       <Container className="flex-column align-items-stretch">
-        <div className="d-flex align-items-start justify-content-between gap-3 py-1">
+        <div className="d-flex flex-wrap align-items-start justify-content-between gap-3 py-1">
           <div>
             <Navbar.Brand className="mb-0">{t("app.title")}</Navbar.Brand>
             {identity}
           </div>
-          <div className="d-flex align-items-center gap-2">
+          <div className="d-flex flex-wrap align-items-center gap-2" style={{ minWidth: 0 }}>
             <ThemeSwitch />
             <LanguageSwitch />
             <Button variant="outline-secondary" type="button" onClick={signOut}>
