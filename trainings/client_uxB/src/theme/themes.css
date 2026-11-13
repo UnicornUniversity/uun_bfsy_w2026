@@ -1,0 +1,161 @@
+:root {
+  --uxb-navbar-height: 0px;
+  --uxb-daynav-height: 0px;
+}
+
+[data-theme="lime"] {
+  --uxb-page: #e4efe4;
+  --uxb-ink: #17211a;
+  --uxb-muted: #5c675e;
+  --uxb-surface: #ffffff;
+  --uxb-border: #d5e0d4;
+  --uxb-border-width: 1px;
+  --uxb-radius: 1rem;
+  --uxb-primary: #d6f25c;
+  --uxb-primary-hover: #c4e24a;
+  --uxb-primary-active: #b0cc38;
+  --uxb-on-primary: #1c2b08;
+  --uxb-link: #1e5c32;
+  --uxb-primary-rgb: 214, 242, 92;
+  --uxb-ink-rgb: 23, 33, 26;
+  --uxb-page-rgb: 228, 239, 228;
+}
+
+[data-theme="clay"] {
+  --uxb-page: #f6efe6;
+  --uxb-ink: #2a2118;
+  --uxb-muted: #6e6256;
+  --uxb-surface: #fffaf5;
+  --uxb-border: #e4d5c4;
+  --uxb-border-width: 1px;
+  --uxb-radius: 0.375rem;
+  --uxb-primary: #c46a12;
+  --uxb-primary-hover: #a85a0f;
+  --uxb-primary-active: #8c4b0c;
+  --uxb-on-primary: #ffffff;
+  --uxb-link: #c46a12;
+  --uxb-primary-rgb: 196, 106, 18;
+  --uxb-ink-rgb: 42, 33, 24;
+  --uxb-page-rgb: 246, 239, 230;
+}
+
+[data-theme="navy"] {
+  --uxb-page: #e8eef6;
+  --uxb-ink: #142033;
+  --uxb-muted: #5a6a80;
+  --uxb-surface: #ffffff;
+  --uxb-border: #d0d9e6;
+  --uxb-border-width: 2px;
+  --uxb-radius: 0.125rem;
+  --uxb-primary: #1d4e89;
+  --uxb-primary-hover: #184274;
+  --uxb-primary-active: #14365f;
+  --uxb-on-primary: #ffffff;
+  --uxb-link: #1d4e89;
+  --uxb-primary-rgb: 29, 78, 137;
+  --uxb-ink-rgb: 20, 32, 51;
+  --uxb-page-rgb: 232, 238, 246;
+}
+
+[data-theme] {
+  --bs-primary: var(--uxb-primary);
+  --bs-primary-rgb: var(--uxb-primary-rgb);
+  --bs-body-bg: var(--uxb-page);
+  --bs-body-bg-rgb: var(--uxb-page-rgb);
+  --bs-body-color: var(--uxb-ink);
+  --bs-body-color-rgb: var(--uxb-ink-rgb);
+  --bs-emphasis-color: var(--uxb-ink);
+  --bs-emphasis-color-rgb: var(--uxb-ink-rgb);
+  --bs-secondary-color: var(--uxb-muted);
+  --bs-border-color: var(--uxb-border);
+  --bs-border-color-translucent: var(--uxb-border);
+  --bs-border-width: var(--uxb-border-width);
+  --bs-border-radius: var(--uxb-radius);
+  --bs-border-radius-sm: var(--uxb-radius);
+  --bs-border-radius-lg: var(--uxb-radius);
+  --bs-border-radius-xl: var(--uxb-radius);
+  --bs-border-radius-xxl: var(--uxb-radius);
+  --bs-link-color: var(--uxb-link);
+  --bs-link-hover-color: var(--uxb-link);
+  --bs-focus-ring-color: rgba(var(--uxb-primary-rgb), 0.25);
+  --bs-card-bg: var(--uxb-surface);
+  --bs-card-border-color: var(--uxb-border);
+  --bs-card-cap-bg: var(--uxb-surface);
+  --bs-modal-bg: var(--uxb-surface);
+  --bs-dropdown-bg: var(--uxb-surface);
+  --bs-dropdown-link-active-bg: var(--uxb-primary);
+  --bs-dropdown-link-active-color: var(--uxb-on-primary);
+  --bs-toast-bg: var(--uxb-surface);
+  --bs-toast-header-bg: var(--uxb-surface);
+  --bs-toast-color: var(--uxb-ink);
+  --bs-list-group-active-bg: var(--uxb-primary);
+  --bs-list-group-active-border-color: var(--uxb-primary);
+  --bs-list-group-active-color: var(--uxb-on-primary);
+  --bs-nav-pills-link-active-bg: var(--uxb-primary);
+  --bs-nav-pills-link-active-color: var(--uxb-on-primary);
+  background: var(--uxb-page);
+  color: var(--uxb-ink);
+}
+
+[data-theme] .btn-primary {
+  --bs-btn-color: var(--uxb-on-primary);
+  --bs-btn-bg: var(--uxb-primary);
+  --bs-btn-border-color: var(--uxb-primary);
+  --bs-btn-hover-color: var(--uxb-on-primary);
+  --bs-btn-hover-bg: var(--uxb-primary-hover);
+  --bs-btn-hover-border-color: var(--uxb-primary-hover);
+  --bs-btn-active-color: var(--uxb-on-primary);
+  --bs-btn-active-bg: var(--uxb-primary-active);
+  --bs-btn-active-border-color: var(--uxb-primary-active);
+  --bs-btn-disabled-color: var(--uxb-on-primary);
+  --bs-btn-disabled-bg: var(--uxb-primary);
+  --bs-btn-disabled-border-color: var(--uxb-primary);
+}
+
+[data-theme] .form-control,
+[data-theme] .form-select {
+  background-color: var(--uxb-surface);
+}
+
+[data-theme] .form-control:focus,
+[data-theme] .form-select:focus {
+  background-color: var(--uxb-surface);
+  border-color: var(--uxb-link);
+  box-shadow: 0 0 0 0.25rem rgba(var(--uxb-primary-rgb), 0.25);
+}
+
+[data-theme] .form-check-input:checked {
+  background-color: var(--uxb-primary);
+  border-color: var(--uxb-primary);
+}
+
+[data-theme="lime"] .form-check-input:checked[type="checkbox"] {
+  --bs-form-check-bg-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%231c2b08' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e");
+}
+
+[data-theme="lime"] .form-check-input:checked[type="radio"] {
+  --bs-form-check-bg-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='2' fill='%231c2b08'/%3e%3c/svg%3e");
+}
+
+[data-theme] .navbar {
+  background: var(--uxb-surface);
+}
+
+.uxb-page {
+  padding-top: var(--uxb-navbar-height);
+}
+
+.uxb-days {
+  position: sticky;
+  top: var(--uxb-navbar-height);
+  z-index: 2;
+  background: var(--uxb-page);
+}
+
+.uxb-day {
+  scroll-margin-top: calc(var(--uxb-navbar-height) + var(--uxb-daynav-height));
+}
+
+.uxb-toasts {
+  top: calc(var(--uxb-navbar-height) + 0.75rem) !important;
+}

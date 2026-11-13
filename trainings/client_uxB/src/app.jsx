@@ -1,3 +1,9 @@
+import { ThemeProvider } from "./theme/provider.jsx";
+
 export function App() {
-  return <main className="container py-4">Rozvrh</main>;
+  return (
+    <ThemeProvider>
+      <main className="container py-4">Rozvrh</main>
+    </ThemeProvider>
+  );
 }
