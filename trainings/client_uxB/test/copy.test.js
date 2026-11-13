@@ -1,0 +1,37 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import { canChangeOwnAttendance, managesAttendance, seesAttendance } from "../src/format.js";
+import { planFromThisWeek } from "../src/week.js";
+
+const i18n = readFileSync(new URL("../src/i18n.jsx", import.meta.url), "utf8");
+
+test("both locales name reload and the three themes", () => {
+  for (const key of ["board.reload", "theme.label", "theme.lime", "theme.clay", "theme.navy", "members.loading"]) {
+    const hits = i18n.split('"' + key + '"').length - 1;
+    assert.equal(hits >= 2, true, key);
+  }
+  assert.equal(i18n.includes("Obnovit"), true);
+  assert.equal(i18n.includes("Reload"), true);
+  assert.equal(i18n.includes("Limetka"), true);
+  assert.equal(i18n.includes("Lime"), true);
+});
+
+test("trainer cannot confirm their own class and admin can after the start", () => {
+  const session = { id: "s", trainerId: "t", start: "2000-01-01T10:00" };
+  assert.equal(canChangeOwnAttendance({ id: "t", role: "trainer" }, session), false);
+  assert.equal(canChangeOwnAttendance({ id: "a", role: "admin" }, session), true);
+  assert.equal(managesAttendance({ id: "t", role: "trainer" }, session), true);
+  assert.equal(seesAttendance({ id: "m", role: "member" }, session), true);
+});
+
+test("planFromThisWeek moves this week by seven local days", () => {
+  const plan = planFromThisWeek(
+    [{ trainerId: "t", start: "2026-11-09T18:00", name: "Kruháč", room: "A", durationMin: 60, capacity: 12 }],
+    "t",
+    new Date(2026, 10, 12),
+  );
+  assert.equal(plan.items.length, 1);
+  assert.equal(plan.items[0].start, "2026-11-16T18:00");
+  assert.equal(plan.already, 0);
+});
