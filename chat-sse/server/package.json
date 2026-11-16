@@ -1,0 +1,12 @@
+{
+  "name": "chat-sse-server",
+  "private": true,
+  "version": "0.1.0",
+  "description": "One-room chat that pushes messages with Server-Sent Events.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}
