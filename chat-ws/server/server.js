@@ -1,9 +1,9 @@
 const path = require("node:path");
 const { createApp, createHub } = require("./app");
 const { createStore } = require("./store");
+const { mountStream } = require("./stream");
 
-function listen(app, port) {
-  const server = app.listen(port, "127.0.0.1");
+function waitUntilListening(server) {
   return new Promise((resolve, reject) => {
     const onError = (error) => {
       server.off("listening", onListening);
@@ -23,7 +23,13 @@ async function start({ store, port } = {}) {
   const hub = createHub();
   const app = createApp({ store: activeStore, hub });
   const chosen = port === undefined ? Number(process.env.PORT) || 4091 : port;
-  const server = await listen(app, chosen);
+  const server = app.listen(chosen, "127.0.0.1");
+  mountStream(app, server, {
+    store: activeStore,
+    hub,
+    origin: "http://127.0.0.1:5181",
+  });
+  await waitUntilListening(server);
   return {
     server,
     store: activeStore,
