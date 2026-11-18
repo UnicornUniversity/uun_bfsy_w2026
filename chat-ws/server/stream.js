@@ -41,6 +41,9 @@ function mountStream(app, httpServer, { store, hub, origin }) {
       let timer;
       const subscriber = {
         send(message) {
+          // The socket is already OPEN here, but a send in this turn lands in the
+          // same packet as the handshake. A client that starts listening only
+          // after its open handler returns then never sees the catch-up.
           setTimeout(() => {
             if (closed || ws.readyState !== ws.OPEN) return;
             ws.send(JSON.stringify({ type: "message", message }));
@@ -54,6 +57,10 @@ function mountStream(app, httpServer, { store, hub, origin }) {
         hub.remove(subscriber);
       };
       ws.on("close", finish);
+      ws.on("error", () => {
+        finish();
+        ws.terminate();
+      });
       ws.on("message", () => {});
       store
         .exclusive(({ readAfter }) => {
