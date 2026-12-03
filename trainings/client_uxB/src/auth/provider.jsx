@@ -1,5 +1,6 @@
 import { createContext, useCallback, useEffect, useMemo, useState } from "react";
 import * as api from "../api.js";
+import { logReporter } from "../log/report.js";
 
 const STORAGE_KEY = "gym-training-session";
 export const AuthContext = createContext(null);
@@ -54,5 +55,10 @@ export function AuthProvider({ children }) {
   }, [session, clear]);
 
   const value = useMemo(() => ({ session, signIn, signOut, clear }), [session, signIn, signOut, clear]);
+
+  useEffect(() => {
+    logReporter.setToken(session ? session.token : null);
+  }, [session]);
+
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

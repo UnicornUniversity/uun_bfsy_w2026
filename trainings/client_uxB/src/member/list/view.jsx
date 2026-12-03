@@ -31,7 +31,7 @@ export function View({ onBack }) {
     <>
       <AppNavbar identity={identity} toolbar={<Toolbar onBack={onBack} />} />
       <main className="uxb-page">
-        <div className="container py-3">
+        <div className="container uxb-shell py-3">
           <AsyncRegion
             state={state}
             data={data}

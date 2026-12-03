@@ -11,13 +11,3 @@ export async function loadRoom() {
     messages: await messagesResponse.json(),
   };
 }
-
-export async function createMessage(author, text) {
-  const response = await fetch("/api/messages", {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ author, text }),
-  });
-  if (!response.ok) throw new Error("The message could not be sent.");
-  return response.json();
-}

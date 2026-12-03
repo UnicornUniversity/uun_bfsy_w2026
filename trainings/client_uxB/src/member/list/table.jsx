@@ -1,5 +1,6 @@
-import { Button, Card, Table as BsTable } from "react-bootstrap";
+import { Button, Card } from "react-bootstrap";
 import { useI18n } from "../../i18n.jsx";
+import { useSettings } from "../../settings/provider.jsx";
 import { canRevokePass } from "../can-revoke-pass.js";
 
 function entryWord(t, locale, count) {
@@ -11,46 +12,43 @@ function entryWord(t, locale, count) {
   return count === 1 ? t("unit.entry") : t("unit.entries");
 }
 
-function remainingOnPass(t, locale, count) {
-  return t("pass.onPass", { count, unit: entryWord(t, locale, count) });
-}
-
 export function Table({ members, onHistory, onGrant, onRevoke }) {
   const { locale, t } = useI18n();
+  const { settings } = useSettings();
 
   return (
-    <Card>
-      <BsTable responsive className="mb-0 align-middle">
-        <caption className="visually-hidden">{t("members.title")}</caption>
-        <tbody>
-          {members.map((member) => (
-            <tr key={member.id}>
-              <td>{member.name}</td>
-              <td>
-                <div>{member.issued > 0 ? member.remaining : "–"}</div>
-                <div className="text-secondary">
-                  {member.issued > 0 ? remainingOnPass(t, locale, member.remaining) : t("pass.noneShort")}
+    <div className="d-flex flex-column gap-2">
+      {members.map((member) => (
+        <Card key={member.id}>
+          <Card.Body>
+            <div className="d-flex justify-content-between align-items-baseline gap-3">
+              <div className="fw-semibold">{member.name}</div>
+              {settings.passesEnabled ? (
+                <div className="text-secondary text-nowrap">
+                  {member.issued > 0
+                    ? t("pass.balance", { count: member.remaining, unit: entryWord(t, locale, member.remaining) })
+                    : t("pass.noneShort")}
                 </div>
-              </td>
-              <td>
-                <div className="d-flex flex-wrap gap-2 justify-content-end">
-                  <Button type="button" variant="outline-secondary" size="sm" onClick={() => onHistory(member)}>
-                    {t("pass.history")}
+              ) : null}
+            </div>
+            {settings.passesEnabled ? (
+              <div className="d-flex flex-wrap gap-2 mt-3">
+                <Button type="button" variant="outline-secondary" size="sm" onClick={() => onHistory(member)}>
+                  {t("pass.history")}
+                </Button>
+                <Button type="button" variant="primary" size="sm" onClick={() => onGrant(member)}>
+                  {t("pass.add")}
+                </Button>
+                {canRevokePass(member) ? (
+                  <Button type="button" variant="outline-danger" size="sm" onClick={() => onRevoke(member)}>
+                    {t("pass.revoke")}
                   </Button>
-                  <Button type="button" variant="primary" size="sm" onClick={() => onGrant(member)}>
-                    {t("pass.add")}
-                  </Button>
-                  {canRevokePass(member) ? (
-                    <Button type="button" variant="outline-danger" size="sm" onClick={() => onRevoke(member)}>
-                      {t("pass.revoke")}
-                    </Button>
-                  ) : null}
-                </div>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </BsTable>
-    </Card>
+                ) : null}
+              </div>
+            ) : null}
+          </Card.Body>
+        </Card>
+      ))}
+    </div>
   );
 }

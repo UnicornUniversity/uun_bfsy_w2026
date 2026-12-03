@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { addMessage } from "./add-message.js";
-import { createMessage, loadRoom } from "./api.js";
+import { loadRoom } from "./api.js";
 import { useStream } from "./use-stream.js";
 
 const STORAGE_KEY = "chat-ws-user";
@@ -45,7 +45,7 @@ export function App() {
   }, []);
 
   const seenId = messages.length === 0 ? (startAfter ?? 0) : messages[messages.length - 1].id;
-  const status = useStream(phase === "ready" ? startAfter : null, seenId, onMessage);
+  const stream = useStream(phase === "ready" ? startAfter : null, seenId, onMessage);
 
   async function submit(event) {
     event.preventDefault();
@@ -54,8 +54,7 @@ export function App() {
     setSending(true);
     setSendError("");
     try {
-      const saved = await createMessage(author, text);
-      setMessages((current) => addMessage(current, saved));
+      await stream.send(author, text);
       setDraft("");
     } catch {
       setSendError("Zprávu se nepodařilo odeslat.");
@@ -70,7 +69,7 @@ export function App() {
         <h1>Chat — WebSocket</h1>
         {phase === "ready" ? (
           <p className="status" aria-live="polite">
-            {status === "connected" ? "Připojeno" : "Obnovuji spojení"}
+            {stream.status === "connected" ? "Připojeno" : "Obnovuji spojení"}
           </p>
         ) : null}
         {phase === "ready" ? (
@@ -126,7 +125,10 @@ export function App() {
               Zpráva
               <input value={draft} onChange={(event) => setDraft(event.target.value)} />
             </label>
-            <button type="submit" disabled={!author || draft.trim() === "" || sending}>
+            <button
+              type="submit"
+              disabled={!author || draft.trim() === "" || sending || stream.status !== "connected"}
+            >
               Odeslat
             </button>
             {sendError ? <p role="alert">{sendError}</p> : null}

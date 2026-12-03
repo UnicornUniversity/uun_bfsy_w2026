@@ -4,7 +4,7 @@ import { useI18n } from "../../i18n.jsx";
 import { ReloadButton } from "../../ui/reload-button.jsx";
 import { useSessionList } from "../use-session-list.js";
 
-export function Toolbar({ onOpenMembers, onCreate }) {
+export function Toolbar({ onOpenMembers, onOpenLogs, onCreate }) {
   const { session } = useAuth();
   const { t } = useI18n();
   const { state, data, scope, setScope, handlerMap } = useSessionList();
@@ -46,6 +46,11 @@ export function Toolbar({ onOpenMembers, onCreate }) {
       {role === "admin" || role === "trainer" ? (
         <Button type="button" variant="outline-secondary" onClick={onOpenMembers}>
           {t("members.title")}
+        </Button>
+      ) : null}
+      {role === "admin" ? (
+        <Button type="button" variant="outline-secondary" onClick={onOpenLogs}>
+          {t("logs.open")}
         </Button>
       ) : null}
       <ReloadButton state={state} hasData={data != null} onReload={() => handlerMap.reload()} />

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { Button, ListGroup, Modal } from "react-bootstrap";
+import { Button, ButtonGroup, ListGroup, Modal } from "react-bootstrap";
 import { useAuth } from "../../auth/use-auth.js";
-import { formatStart, managesAttendance, sessionHasStarted } from "../../format.js";
+import { formatStart } from "../../format.js";
 import { useI18n } from "../../i18n.jsx";
 import { AsyncRegion } from "../../ui/async-region.jsx";
 import { failReload, finishReload } from "../../ui/async-view.js";
@@ -20,21 +20,18 @@ export function AttendanceModal({ session, onHide }) {
   const { session: auth } = useAuth();
   const { locale, t } = useI18n();
   const { data: rows, handlerMap } = useSessionList();
-  const user = auth.user;
   const live = (rows || []).find((row) => row.id === session.id) || session;
   const when = formatStart(live.start, t);
-  const canManage = managesAttendance(user, live) && (user.role === "admin" || !sessionHasStarted(live));
-  const seesPasses = managesAttendance(user, live);
   const [snapshot, setSnapshot] = useState({ state: "pending", data: null, error: null });
-  const [removingId, setRemovingId] = useState("");
+  const [busyId, setBusyId] = useState("");
 
   useEffect(() => {
     let cancelled = false;
     setSnapshot({ state: "pending", data: null, error: null });
     handlerMap
-      .loadParticipations(session.id)
-      .then((itemList) => {
-        if (!cancelled) setSnapshot(finishReload(itemList));
+      .loadRoster(session.id)
+      .then((roster) => {
+        if (!cancelled) setSnapshot(finishReload(roster));
       })
       .catch((error) => {
         if (!cancelled) setSnapshot((current) => failReload(current, error));
@@ -44,23 +41,26 @@ export function AttendanceModal({ session, onHide }) {
     };
   }, [session.id, handlerMap]);
 
-  async function remove(id) {
-    if (removingId) return;
-    setRemovingId(id);
+  async function choose(row, going) {
+    const roster = snapshot.data;
+    if (!roster || !roster.canManage || row.going === going || busyId) return;
+    setBusyId(row.userId);
     try {
-      const itemList = await handlerMap.removeParticipation(id, session.id);
-      setSnapshot(finishReload(itemList));
+      const next = await handlerMap.setAttendance(session.id, row.userId, going);
+      if (next) setSnapshot(finishReload(next));
     } catch {
-      // Provider toasts. Keep the modal open on the current list.
+      // Provider toasts. Keep the list as it was.
     } finally {
-      setRemovingId("");
+      setBusyId("");
     }
   }
 
-  const people = snapshot.data;
+  const roster = snapshot.data;
+  const people = roster && roster.itemList ? roster.itemList : [];
+  const canManage = Boolean(roster && roster.canManage && auth && auth.user);
 
   return (
-    <Modal show onHide={onHide}>
+    <Modal show onHide={onHide} scrollable>
       <Modal.Header closeButton>
         <Modal.Title>{t("row.attendance")}</Modal.Title>
       </Modal.Header>
@@ -82,47 +82,45 @@ export function AttendanceModal({ session, onHide }) {
           error={snapshot.error}
           pendingLabel={t("row.loadingAttendance")}
         >
-          {people && people.length === 0 ? <p>{t("row.nobody")}</p> : null}
-          {people && people.length > 0 ? (
+          {roster && people.length === 0 ? <p>{t("row.nobody")}</p> : null}
+          {roster && people.length > 0 ? (
             <ListGroup>
-              {people.map((item) => {
-                const guest = item.guestCount > 0 ? extraLabel(t, locale, item.guestCount) : "";
-                const payment =
-                  seesPasses && item.user && item.user.role === "member"
-                    ? item.payment === "pass"
-                      ? "pass"
-                      : "door"
-                    : "";
+              {people.map((row) => {
+                const guest = row.guestCount > 0 ? extraLabel(t, locale, row.guestCount) : "";
                 return (
-                  <ListGroup.Item key={item.id} className="d-flex justify-content-between align-items-center gap-3">
+                  <ListGroup.Item key={row.userId} className="d-flex justify-content-between align-items-center gap-3">
                     <div>
-                      <div>{(item.user && item.user.name) || t("row.unknown")}</div>
-                      {guest || payment ? (
-                        <div className="text-secondary">
-                          {guest}
-                          {guest && payment ? " · " : null}
-                          {payment ? t(payment === "pass" ? "pass.used" : "pass.noEntries") : null}
-                        </div>
-                      ) : null}
+                      <div>{row.name || t("row.unknown")}</div>
+                      {guest ? <div className="text-secondary">{guest}</div> : null}
                     </div>
                     {canManage ? (
-                      <Button
-                        type="button"
-                        variant="outline-secondary"
-                        size="sm"
-                        disabled={Boolean(removingId)}
-                        onClick={() => remove(item.id)}
-                      >
-                        {removingId === item.id ? t("row.removing") : t("row.remove")}
-                      </Button>
+                      <ButtonGroup aria-label={row.name || t("row.unknown")}>
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant={row.going ? "primary" : "outline-secondary"}
+                          aria-pressed={row.going}
+                          disabled={busyId === row.userId}
+                          onClick={() => choose(row, true)}
+                        >
+                          {t("row.go")}
+                        </Button>
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant={!row.going ? "primary" : "outline-secondary"}
+                          aria-pressed={!row.going}
+                          disabled={busyId === row.userId}
+                          onClick={() => choose(row, false)}
+                        >
+                          {t("row.stay")}
+                        </Button>
+                      </ButtonGroup>
                     ) : null}
                   </ListGroup.Item>
                 );
               })}
             </ListGroup>
-          ) : null}
-          {people && live.othersCount > 0 ? (
-            <p className="text-secondary mt-3">{t("row.anonymous", { count: live.othersCount })}</p>
           ) : null}
         </AsyncRegion>
       </Modal.Body>

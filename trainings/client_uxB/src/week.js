@@ -60,3 +60,28 @@ export function planFromThisWeek(sessions, trainerId, now = new Date()) {
   }
   return { start, end, items, already };
 }
+
+export function readWeekTemplate(value) {
+  const source = Array.isArray(value) ? { slots: value } : value && typeof value === "object" ? value : {};
+  const duration = Number(source.durationMin);
+  return {
+    name: typeof source.name === "string" ? source.name : "",
+    room: typeof source.room === "string" ? source.room : "",
+    durationMin: Number.isInteger(duration) && duration >= 15 && duration <= 180 ? duration : 60,
+    slots: Array.isArray(source.slots) ? source.slots : [],
+  };
+}
+
+export function planFromTemplate(template, now = new Date()) {
+  const monday = addDays(weekStart(now), 7);
+  const items = [];
+  for (const slot of readWeekTemplate(template).slots) {
+    const offset = slot.weekday === 0 ? 6 : slot.weekday - 1;
+    const parts = String(slot.start || "").split(":");
+    const date = addDays(monday, offset);
+    date.setHours(Number(parts[0]), Number(parts[1]), 0, 0);
+    items.push({ start: localStamp(date), weekday: slot.weekday });
+  }
+  items.sort((a, b) => (a.start < b.start ? -1 : a.start > b.start ? 1 : 0));
+  return items;
+}

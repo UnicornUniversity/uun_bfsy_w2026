@@ -1,0 +1,25 @@
+{
+  "name": "gym-training-client-uu5",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "uu5g05": "1.52.3",
+    "uu5g05-elements": "1.52.3",
+    "uu5g05-forms": "1.52.3",
+    "uu5tilesg02": "2.29.0",
+    "uu5tilesg02-elements": "2.29.0",
+    "uu5tilesg02-controls": "2.29.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "4.7.0",
+    "vite": "6.3.5"
+  }
+}

@@ -4,6 +4,7 @@ import { useAuth } from "../auth/use-auth.js";
 import { translateError, useI18n } from "../i18n.jsx";
 import { beginReload, failReload, finishReload } from "../ui/async-view.js";
 import { useToasts } from "../ui/toasts.jsx";
+import { useSettings } from "../settings/provider.jsx";
 import { PassContext } from "./use-pass.js";
 
 const IDLE = { state: "ready", data: null, error: null, handlerMap: { reload() {} } };
@@ -12,8 +13,10 @@ export function PassProvider({ children }) {
   const { session, clear } = useAuth();
   const { t } = useI18n();
   const { show } = useToasts();
+  const { settings } = useSettings();
   const token = session && session.token;
-  const isMember = Boolean(session && session.user.role === "member");
+  const passesOn = settings.passesEnabled !== false;
+  const isMember = Boolean(session && session.user.role === "member" && passesOn);
   const [snapshot, setSnapshot] = useState({ state: "pending", data: null, error: null });
   const snapshotRef = useRef(snapshot);
   snapshotRef.current = snapshot;

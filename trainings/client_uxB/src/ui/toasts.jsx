@@ -21,7 +21,7 @@ export function ToastProvider({ children }) {
   return (
     <ToastContext.Provider value={value}>
       {children}
-      <ToastContainer position="top-center" className="uxb-toasts p-3">
+      <ToastContainer position="top-center" className="uxb-toasts position-fixed p-3">
         {items.map((item) => (
           <Toast
             key={item.id}

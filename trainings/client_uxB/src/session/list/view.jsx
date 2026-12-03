@@ -7,6 +7,7 @@ import { AsyncRegion } from "../../ui/async-region.jsx";
 import { asyncView } from "../../ui/async-view.js";
 import { useToasts } from "../../ui/toasts.jsx";
 import { groupByDay } from "../group-by-day.js";
+import { useSettings } from "../../settings/provider.jsx";
 import { usePass } from "../use-pass.js";
 import { useSessionList } from "../use-session-list.js";
 import { AttendanceModal } from "./attendance-modal.jsx";
@@ -18,12 +19,13 @@ import { DeleteDialog } from "./delete-dialog.jsx";
 import { PassHistoryModal } from "./pass-history-modal.jsx";
 import { Toolbar } from "./toolbar.jsx";
 
-export function View({ onOpenMembers }) {
+export function View({ onOpenMembers, onOpenLogs }) {
   const { session } = useAuth();
   const { locale, t } = useI18n();
   const { show } = useToasts();
   const { state, data, error, scope, handlerMap } = useSessionList();
   const pass = usePass();
+  const { settings } = useSettings();
   const [dialog, setDialog] = useState(null);
   const [creating, setCreating] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
@@ -36,7 +38,7 @@ export function View({ onOpenMembers }) {
   const roleKey = role === "admin" || role === "trainer" ? "role." + role : "role.member";
   const passView = asyncView(pass.state, pass.data);
   let chip = null;
-  if (role === "member") {
+  if (role === "member" && settings.passesEnabled) {
     if (passView === "pending") {
       chip = <Spinner animation="border" size="sm" />;
     } else if (passView !== "error") {
@@ -69,9 +71,9 @@ export function View({ onOpenMembers }) {
 
   return (
     <>
-      <AppNavbar identity={identity} toolbar={<Toolbar onOpenMembers={onOpenMembers} onCreate={() => setCreating(true)} />} />
+      <AppNavbar identity={identity} toolbar={<Toolbar onOpenMembers={onOpenMembers} onOpenLogs={onOpenLogs} onCreate={() => setCreating(true)} />} />
       <main className="uxb-page">
-        <div className="container py-3">
+        <div className="container uxb-shell py-3">
           <AsyncRegion
             state={state}
             data={data}

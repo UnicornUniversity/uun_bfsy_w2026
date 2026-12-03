@@ -1,0 +1,21 @@
+{
+  "name": "gym-training-server",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Gym training planner API. Sessions, recurring series, and participations stored in MongoDB.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "express": "^5.1.0",
+    "mongodb": "^6.16.0"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^10.2.0"
+  }
+}

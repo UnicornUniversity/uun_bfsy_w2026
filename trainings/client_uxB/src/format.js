@@ -1,11 +1,20 @@
+function clock(date) {
+  return String(date.getHours()).padStart(2, "0") + ":" + String(date.getMinutes()).padStart(2, "0");
+}
+
 export function formatStart(iso, t) {
   const date = new Date(iso);
-  const hours = String(date.getHours()).padStart(2, "0");
-  const minutes = String(date.getMinutes()).padStart(2, "0");
   return {
-    time: hours + ":" + minutes,
+    time: clock(date),
     day: t("day.short." + date.getDay()) + " " + date.getDate() + ". " + (date.getMonth() + 1) + ".",
   };
+}
+
+export function formatSpan(iso, durationMin) {
+  const start = new Date(iso);
+  const minutes = Number(durationMin);
+  if (!Number.isFinite(minutes) || minutes <= 0) return clock(start);
+  return clock(start) + "–" + clock(new Date(start.getTime() + minutes * 60000));
 }
 
 export function sessionHasStarted(session, now = Date.now()) {

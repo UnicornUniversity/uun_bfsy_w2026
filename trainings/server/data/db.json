@@ -1,0 +1,393 @@
+{
+  "users": [
+    {
+      "id": "u-admin",
+      "username": "admin",
+      "name": "Alex Horák",
+      "role": "admin",
+      "passwordSalt": "8278fbfea945a2a256fd216a2bdff701",
+      "passwordHash": "3a22dafdc0a278072099b24d068323544ea1a02a7584219147a6accfb8cfa80c"
+    },
+    {
+      "id": "u-jana",
+      "username": "jana",
+      "name": "Jana Nováková",
+      "role": "member",
+      "passwordSalt": "4fd3f819d9af87a8ba0a33ba73eb0157",
+      "passwordHash": "5efec5a501f82d65e1bc34f760aab2e9a53942e4c4aca507f24aa1403358b601"
+    },
+    {
+      "id": "u-petr",
+      "username": "petr",
+      "name": "Petr Svoboda",
+      "role": "member",
+      "passwordSalt": "d67db7236287a3a1a2b37cde89196e97",
+      "passwordHash": "f41e93d8f4d84380d88271509c0189c5ac5563a2c3db9af51bffc9924a58829b"
+    },
+    {
+      "id": "u-marek",
+      "username": "marek",
+      "name": "Marek Novák",
+      "role": "trainer",
+      "passwordSalt": "ab195d1f6bce265f834dc276c6d09c24",
+      "passwordHash": "6ced75c2b8180b30c979c0b779a4b45beedbb812eccf29d6cd05a9cfff7f511c"
+    },
+    {
+      "id": "u-lena",
+      "username": "lena",
+      "name": "Lena Svobodová",
+      "role": "trainer",
+      "passwordSalt": "6bbfa1807b70e642f05511a36a987dcf",
+      "passwordHash": "42bd0700815173716b49117a9ace0d1c56c14b89cc145a6de6814e622122eb72"
+    },
+    {
+      "id": "u-petra",
+      "username": "petra",
+      "name": "Petra Dvořáková",
+      "role": "trainer",
+      "passwordSalt": "372f32c4fdb2546d301d8f3c79d1f431",
+      "passwordHash": "7c49659b45ac6273293adaa7b0c89c0a61717a79745a24eefba4916821cf4a7d"
+    },
+    {
+      "id": "u-adam",
+      "username": "adam",
+      "name": "Adam Král",
+      "role": "trainer",
+      "passwordSalt": "9f4871a1258b22a59ce363c749b7a784",
+      "passwordHash": "d0a545f570857d3d6ad7fc7a6ad707b0bebf55853f5a922d73b826f52f42e4d8"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "s-spinning-0",
+      "seriesId": "s-spinning",
+      "name": "Morning spinning",
+      "activity": "Spinning",
+      "trainer": "Adam Král",
+      "room": "Cycle room",
+      "durationMin": 45,
+      "capacity": 20,
+      "recurrence": "weekdays",
+      "weekdays": [],
+      "patternLabel": "Every weekday",
+      "untilLabel": "6. 11. 2026",
+      "start": "2026-10-26T05:30:00.000Z",
+      "othersCount": 11,
+      "trainerId": "u-adam"
+    },
+    {
+      "id": "s-strength-morning-0",
+      "seriesId": "s-strength-morning",
+      "name": "Morning strength",
+      "activity": "Strength",
+      "trainer": "Marek Novák",
+      "room": "Studio A",
+      "durationMin": 60,
+      "capacity": 10,
+      "recurrence": "weekly",
+      "weekdays": [
+        1
+      ],
+      "patternLabel": "Every Monday",
+      "untilLabel": "16. 11. 2026",
+      "start": "2026-10-26T06:00:00.000Z",
+      "othersCount": 6,
+      "trainerId": "u-marek"
+    },
+    {
+      "id": "s-strength-evening-0",
+      "seriesId": "s-strength-evening",
+      "name": "Evening strength",
+      "activity": "Strength",
+      "trainer": "Marek Novák",
+      "room": "Studio A",
+      "durationMin": 60,
+      "capacity": 12,
+      "recurrence": "weekly",
+      "weekdays": [
+        1,
+        3,
+        5
+      ],
+      "patternLabel": "Every Monday, Wednesday and Friday",
+      "untilLabel": "13. 11. 2026",
+      "start": "2026-10-26T18:00:00.000Z",
+      "othersCount": 8,
+      "trainerId": "u-marek"
+    },
+    {
+      "id": "s-spinning-1",
+      "seriesId": "s-spinning",
+      "name": "Morning spinning",
+      "activity": "Spinning",
+      "trainer": "Adam Král",
+      "room": "Cycle room",
+      "durationMin": 45,
+      "capacity": 20,
+      "recurrence": "weekdays",
+      "weekdays": [],
+      "patternLabel": "Every weekday",
+      "untilLabel": "6. 11. 2026",
+      "start": "2026-10-27T05:30:00.000Z",
+      "othersCount": 11,
+      "trainerId": "u-adam"
+    },
+    {
+      "id": "s-hiit-0",
+      "seriesId": "s-hiit",
+      "name": "HIIT express",
+      "activity": "HIIT",
+      "trainer": "Lena Svobodová",
+      "room": "Hall 1",
+      "durationMin": 45,
+      "capacity": 16,
+      "recurrence": "weekly",
+      "weekdays": [
+        2,
+        4
+      ],
+      "patternLabel": "Every Tuesday and Thursday",
+      "untilLabel": "19. 11. 2026",
+      "start": "2026-10-27T17:30:00.000Z",
+      "othersCount": 16,
+      "trainerId": "u-lena"
+    },
+    {
+      "id": "s-spinning-2",
+      "seriesId": "s-spinning",
+      "name": "Morning spinning",
+      "activity": "Spinning",
+      "trainer": "Adam Král",
+      "room": "Cycle room",
+      "durationMin": 45,
+      "capacity": 20,
+      "recurrence": "weekdays",
+      "weekdays": [],
+      "patternLabel": "Every weekday",
+      "untilLabel": "6. 11. 2026",
+      "start": "2026-10-28T05:30:00.000Z",
+      "othersCount": 11,
+      "trainerId": "u-adam"
+    },
+    {
+      "id": "s-yoga-0",
+      "seriesId": "s-yoga",
+      "name": "Yoga flow",
+      "activity": "Yoga",
+      "trainer": "Petra Dvořáková",
+      "room": "Studio B",
+      "durationMin": 75,
+      "capacity": 14,
+      "recurrence": "weekly",
+      "weekdays": [
+        3
+      ],
+      "patternLabel": "Every Wednesday",
+      "untilLabel": "18. 11. 2026",
+      "start": "2026-10-28T16:15:00.000Z",
+      "othersCount": 7,
+      "trainerId": "u-petra"
+    },
+    {
+      "id": "s-strength-evening-1",
+      "seriesId": "s-strength-evening",
+      "name": "Evening strength",
+      "activity": "Strength",
+      "trainer": "Marek Novák",
+      "room": "Studio A",
+      "durationMin": 60,
+      "capacity": 12,
+      "recurrence": "weekly",
+      "weekdays": [
+        1,
+        3,
+        5
+      ],
+      "patternLabel": "Every Monday, Wednesday and Friday",
+      "untilLabel": "13. 11. 2026",
+      "start": "2026-10-28T18:00:00.000Z",
+      "othersCount": 8,
+      "trainerId": "u-marek"
+    },
+    {
+      "id": "s-hiit-1",
+      "seriesId": "s-hiit",
+      "name": "HIIT express",
+      "activity": "HIIT",
+      "trainer": "Lena Svobodová",
+      "room": "Hall 1",
+      "durationMin": 45,
+      "capacity": 16,
+      "recurrence": "weekly",
+      "weekdays": [
+        2,
+        4
+      ],
+      "patternLabel": "Every Tuesday and Thursday",
+      "untilLabel": "19. 11. 2026",
+      "start": "2026-10-29T17:30:00.000Z",
+      "othersCount": 16,
+      "trainerId": "u-lena"
+    },
+    {
+      "id": "s-strength-evening-2",
+      "seriesId": "s-strength-evening",
+      "name": "Evening strength",
+      "activity": "Strength",
+      "trainer": "Marek Novák",
+      "room": "Studio A",
+      "durationMin": 60,
+      "capacity": 12,
+      "recurrence": "weekly",
+      "weekdays": [
+        1,
+        3,
+        5
+      ],
+      "patternLabel": "Every Monday, Wednesday and Friday",
+      "untilLabel": "13. 11. 2026",
+      "start": "2026-10-30T18:00:00.000Z",
+      "othersCount": 8,
+      "trainerId": "u-marek"
+    },
+    {
+      "id": "s-mobility-0",
+      "seriesId": "s-mobility",
+      "name": "Mobility lab",
+      "activity": "Mobility",
+      "trainer": "Petra Dvořáková",
+      "room": "Studio B",
+      "durationMin": 50,
+      "capacity": 12,
+      "recurrence": "none",
+      "weekdays": [],
+      "patternLabel": "Does not repeat",
+      "untilLabel": "",
+      "start": "2026-10-31T09:00:00.000Z",
+      "othersCount": 4,
+      "trainerId": "u-petra"
+    },
+    {
+      "id": "s-strength-morning-1",
+      "seriesId": "s-strength-morning",
+      "name": "Morning strength",
+      "activity": "Strength",
+      "trainer": "Marek Novák",
+      "room": "Studio A",
+      "durationMin": 60,
+      "capacity": 10,
+      "recurrence": "weekly",
+      "weekdays": [
+        1
+      ],
+      "patternLabel": "Every Monday",
+      "untilLabel": "16. 11. 2026",
+      "start": "2026-11-02T06:00:00.000Z",
+      "othersCount": 6,
+      "trainerId": "u-marek"
+    },
+    {
+      "id": "s-hiit-2",
+      "seriesId": "s-hiit",
+      "name": "HIIT express",
+      "activity": "HIIT",
+      "trainer": "Lena Svobodová",
+      "room": "Hall 1",
+      "durationMin": 45,
+      "capacity": 16,
+      "recurrence": "weekly",
+      "weekdays": [
+        2,
+        4
+      ],
+      "patternLabel": "Every Tuesday and Thursday",
+      "untilLabel": "19. 11. 2026",
+      "start": "2026-11-03T17:30:00.000Z",
+      "othersCount": 16,
+      "trainerId": "u-lena"
+    },
+    {
+      "id": "s-yoga-1",
+      "seriesId": "s-yoga",
+      "name": "Yoga flow",
+      "activity": "Yoga",
+      "trainer": "Petra Dvořáková",
+      "room": "Studio B",
+      "durationMin": 75,
+      "capacity": 14,
+      "recurrence": "weekly",
+      "weekdays": [
+        3
+      ],
+      "patternLabel": "Every Wednesday",
+      "untilLabel": "18. 11. 2026",
+      "start": "2026-11-04T16:15:00.000Z",
+      "othersCount": 7,
+      "trainerId": "u-petra"
+    },
+    {
+      "id": "s-strength-morning-2",
+      "seriesId": "s-strength-morning",
+      "name": "Morning strength",
+      "activity": "Strength",
+      "trainer": "Marek Novák",
+      "room": "Studio A",
+      "durationMin": 60,
+      "capacity": 10,
+      "recurrence": "weekly",
+      "weekdays": [
+        1
+      ],
+      "patternLabel": "Every Monday",
+      "untilLabel": "16. 11. 2026",
+      "start": "2026-11-09T06:00:00.000Z",
+      "othersCount": 6,
+      "trainerId": "u-marek"
+    },
+    {
+      "id": "s-yoga-2",
+      "seriesId": "s-yoga",
+      "name": "Yoga flow",
+      "activity": "Yoga",
+      "trainer": "Petra Dvořáková",
+      "room": "Studio B",
+      "durationMin": 75,
+      "capacity": 14,
+      "recurrence": "weekly",
+      "weekdays": [
+        3
+      ],
+      "patternLabel": "Every Wednesday",
+      "untilLabel": "18. 11. 2026",
+      "start": "2026-11-11T16:15:00.000Z",
+      "othersCount": 7,
+      "trainerId": "u-petra"
+    }
+  ],
+  "participations": [
+    {
+      "id": "p-s-yoga-0-u-jana",
+      "sessionId": "s-yoga-0",
+      "userId": "u-jana",
+      "createdAt": "2026-10-28T16:15:00.000Z"
+    },
+    {
+      "id": "p-s-strength-evening-2-u-jana",
+      "sessionId": "s-strength-evening-2",
+      "userId": "u-jana",
+      "createdAt": "2026-10-30T18:00:00.000Z"
+    },
+    {
+      "id": "p-s-strength-morning-1-u-jana",
+      "sessionId": "s-strength-morning-1",
+      "userId": "u-jana",
+      "createdAt": "2026-11-02T06:00:00.000Z"
+    },
+    {
+      "id": "p-mvy9osvs-cdb472",
+      "sessionId": "s-mobility-0",
+      "userId": "u-jana",
+      "createdAt": "2026-11-01T20:13:06.232Z"
+    }
+  ]
+}

@@ -9,6 +9,8 @@ import {
   listParticipations,
   listSessions,
   listTrainers,
+  loadRoster as fetchRoster,
+  setAttendance as postAttendance,
   setGuests as postGuests,
 } from "../api.js";
 import { useAuth } from "../auth/use-auth.js";
@@ -105,6 +107,23 @@ export function useListProvider() {
           await deleteSession(tokenRef.current, row.id);
           await reload();
           return { name: row.name };
+        } catch (error) {
+          fail(error);
+        }
+      },
+      async loadRoster(sessionId) {
+        try {
+          return await fetchRoster(tokenRef.current, sessionId);
+        } catch (error) {
+          fail(error, { toast: false });
+        }
+      },
+      async setAttendance(sessionId, userId, going) {
+        try {
+          const roster = await postAttendance(tokenRef.current, sessionId, userId, going);
+          const updated = await getSession(tokenRef.current, sessionId);
+          swap(updated);
+          return roster;
         } catch (error) {
           fail(error);
         }

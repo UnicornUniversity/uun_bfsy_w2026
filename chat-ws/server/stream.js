@@ -61,7 +61,29 @@ function mountStream(app, httpServer, { store, hub, origin }) {
         finish();
         ws.terminate();
       });
-      ws.on("message", () => {});
+      ws.on("message", (data) => {
+        let body;
+        try {
+          body = JSON.parse(data.toString());
+        } catch {
+          return;
+        }
+        if (!body || body.type !== "message" || closed) return;
+        store.append({ author: body.author, text: body.text }).then(
+          (message) => hub.publish(message),
+          (error) => {
+            if (closed || ws.readyState !== ws.OPEN) return;
+            const invalid = error.status === 400;
+            ws.send(
+              JSON.stringify({
+                type: "error",
+                error: invalid ? "invalid" : "failed",
+                message: invalid ? error.message : "The message could not be saved.",
+              }),
+            );
+          },
+        );
+      });
       store
         .exclusive(({ readAfter }) => {
           const messages = readAfter(afterId);

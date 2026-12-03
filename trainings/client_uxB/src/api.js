@@ -86,6 +86,18 @@ export function leaveSession(token, id) {
   return request("/api/sessions/" + encodeURIComponent(id) + "/leave", { method: "POST", token });
 }
 
+export function loadRoster(token, sessionId) {
+  return request("/api/sessions/" + encodeURIComponent(sessionId) + "/roster", { token });
+}
+
+export function setAttendance(token, sessionId, userId, going) {
+  return request("/api/sessions/" + encodeURIComponent(sessionId) + "/attendance", {
+    method: "POST",
+    token,
+    body: { userId, going },
+  });
+}
+
 export function listParticipations(token, sessionId) {
   return request("/api/participations?sessionId=" + encodeURIComponent(sessionId), { token });
 }
@@ -125,4 +137,20 @@ export function listPassEvents(token, userId) {
 
 export function revokePass(token, userId) {
   return request("/api/passes/" + encodeURIComponent(userId), { method: "DELETE", token });
+}
+
+export function getSettings() {
+  return request("/api/settings");
+}
+
+export function saveSettings(token, body) {
+  return request("/api/settings", { method: "PUT", token, body });
+}
+
+export function postLog(token, body) {
+  return request("/api/logs", { method: "POST", token, body });
+}
+
+export function listLogs(token) {
+  return request("/api/logs", { token });
 }

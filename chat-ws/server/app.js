@@ -24,7 +24,6 @@ function createHub() {
 function createApp({ store, hub }) {
   const app = express();
   app.disable("x-powered-by");
-  app.use(express.json());
 
   app.get("/api/users", (req, res) => {
     res.json(store.users);
@@ -33,19 +32,6 @@ function createApp({ store, hub }) {
   app.get("/api/messages", async (req, res, next) => {
     try {
       res.json(await store.list());
-    } catch (error) {
-      next(error);
-    }
-  });
-
-  app.post("/api/messages", async (req, res, next) => {
-    try {
-      const message = await store.append({
-        author: req.body && req.body.author,
-        text: req.body && req.body.text,
-      });
-      hub.publish(message);
-      res.status(201).json(message);
     } catch (error) {
       next(error);
     }

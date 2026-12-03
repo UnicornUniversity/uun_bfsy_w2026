@@ -1,13 +1,15 @@
 import { useState } from "react";
 import { Button, Card, Container, Form } from "react-bootstrap";
 import { translateError, useI18n } from "../i18n.jsx";
+import { useSettings, visibleTitle } from "../settings/provider.jsx";
+import { InstallButton } from "../ui/install-button.jsx";
 import { LanguageSwitch } from "../ui/language-switch.jsx";
-import { ThemeSwitch } from "../ui/theme-switch.jsx";
 import { useToasts } from "../ui/toasts.jsx";
 import { useAuth } from "./use-auth.js";
 
 export function Login() {
   const { signIn } = useAuth();
+  const { settings } = useSettings();
   const { t } = useI18n();
   const { show } = useToasts();
   const [username, setUsername] = useState("");
@@ -30,8 +32,8 @@ export function Login() {
     <Container className="min-vh-100 d-flex align-items-center">
       <Card style={{ maxWidth: "26rem" }} className="w-100 mx-auto">
         <Card.Header className="d-flex align-items-center gap-2">
-          <h1 className="h5 mb-0 me-auto">{t("app.title")}</h1>
-          <ThemeSwitch />
+          <h1 className="h5 mb-0 me-auto">{visibleTitle(settings, t)}</h1>
+          <InstallButton />
           <LanguageSwitch />
         </Card.Header>
         <Card.Body>

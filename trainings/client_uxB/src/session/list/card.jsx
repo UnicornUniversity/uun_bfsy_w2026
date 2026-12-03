@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { Button, Card as BsCard, Dropdown } from "react-bootstrap";
 import { useAuth } from "../../auth/use-auth.js";
-import { canChangeOwnAttendance, formatStart, seesAttendance } from "../../format.js";
+import { canChangeOwnAttendance, formatSpan, seesAttendance } from "../../format.js";
 import { useI18n } from "../../i18n.jsx";
 import { useToasts } from "../../ui/toasts.jsx";
+import { useSettings } from "../../settings/provider.jsx";
 import { usePass } from "../use-pass.js";
 import { useSessionList } from "../use-session-list.js";
 
@@ -30,8 +31,9 @@ export function Card({ session, onAttendance, onDelete }) {
   const { show } = useToasts();
   const { handlerMap } = useSessionList();
   const pass = usePass();
+  const { settings } = useSettings();
   const user = auth.user;
-  const start = formatStart(session.start, t);
+  const span = formatSpan(session.start, session.durationMin);
   const [busy, setBusy] = useState(false);
   const canChange = canChangeOwnAttendance(user, session);
   const canSee = seesAttendance(user, session);
@@ -53,7 +55,7 @@ export function Card({ session, onAttendance, onDelete }) {
   }
 
   function reloadPass() {
-    if (user.role === "member") return pass.handlerMap.reload();
+    if (settings.passesEnabled && user.role === "member") return pass.handlerMap.reload();
     return undefined;
   }
 
@@ -62,7 +64,9 @@ export function Card({ session, onAttendance, onDelete }) {
     run(
       () => handlerMap.confirm(session),
       (updated) => {
-        show({ message: t(confirmKey(updated.myPayment), { name: updated.name }) });
+        show({
+          message: t(settings.passesEnabled ? confirmKey(updated.myPayment) : "notice.confirmed", { name: updated.name }),
+        });
         return reloadPass();
       },
     );
@@ -165,13 +169,13 @@ export function Card({ session, onAttendance, onDelete }) {
     <BsCard className="mb-2">
       <BsCard.Body>
         <div className="d-flex justify-content-between gap-3">
-          <div>
-            <div className="fw-semibold">{start.time}</div>
-            <div>{session.name}</div>
+          <div className="min-w-0">
+            <BsCard.Title className="mb-1">{session.name}</BsCard.Title>
+            <div>{span}</div>
             <div className="text-secondary">
               {session.trainer} · {session.room}
             </div>
-            {session.myPayment === "pass" || session.myPayment === "door" ? (
+            {settings.passesEnabled && (session.myPayment === "pass" || session.myPayment === "door") ? (
               <div className="text-secondary">
                 {t(session.myPayment === "pass" ? "pass.used" : "pass.door")}
               </div>

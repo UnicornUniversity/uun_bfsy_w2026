@@ -1,0 +1,41 @@
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+  background: #fafafa;
+}
+
+.gym-tile-line {
+  display: block;
+}
+
+.gym-tile-line.gym-tile-date {
+  font-weight: 700;
+}
+
+.gym-roster-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+.gym-roster-row:last-child {
+  border-bottom: 0;
+}
+.gym-roster-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+}
+.gym-tile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  width: 100%;
+}
